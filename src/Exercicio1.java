@@ -3,8 +3,7 @@ import java.util.Scanner;
 public class Exercicio1 {
 
     public static void main(String[] args) {
-
-        System.out.println("Ola, seja bem-vindo ao nosso sistema, Escolha o tamanho do vetor:");
+        System.out.println("Bem-Vindo, escolha o tamanho do vetor de numeros inteiros:");
         Scanner scanner = new Scanner(System.in);
 
         int tamanhoVetor = scanner.nextInt();
@@ -12,60 +11,32 @@ public class Exercicio1 {
 
 
         for (int i = 0; i < tamanhoVetor; i++) {
-            System.out.println("Digite o valor da posição " + i + " do seu vetor");
+            System.out.println("Digite o numero inteiro da posição " + i + " do seu vetor:");
             vetorUser[i] = scanner.nextInt();
+
         }
 
-        //Bubble sort
-        for (int i = 0; i < vetorUser.length ; i++) {
-            for (int j = 0; j < vetorUser.length ; j++) {
-                if (vetorUser[j] > vetorUser[i]) {
-                    int aux = vetorUser[i];
-                    vetorUser[i] = vetorUser[j];
-                    vetorUser[j] = aux;
-                }
-                
+        for (int i = 0; i < vetorUser.length; i++) {
+            if (vetorUser[i] % 2 == 0) {
+                vetorUser[i] = vetorUser[i] * 2;
+            }else {
+                vetorUser[i] = (int) Math.pow(vetorUser[i],2);
             }
-            
+
+
+
         }
+        System.out.println("Se o numero for par é multiplicado por 2, se for impar ele é elevado a 2. \nResultado:");
         exibeVetor(vetorUser);
-
-        scanner.nextLine();
-
-        System.out.println("Agora digite um nome, e te direi quantas vogais o nome tem:");
-        String nomeUser = scanner.nextLine();
-        char[] Vogais = nomeUser.toCharArray();
-
-        // Bubble sort vogais
-        for (int i = 0; i < Vogais.length - 1; i++) {
-            for (int j = 0; j < Vogais.length - 1 - i; j++) {
-                if (Vogais[j] > Vogais[j + 1]) {
-                    char aux = Vogais[j];
-                    Vogais[j] = Vogais[j + 1];
-                    Vogais[j + 1] = aux;
-                }
-
-            }
-        }
-
-        // contador vogais
-        int contador = 0;
-
-        for (int i = 0; i < Vogais.length; i++) {
-            if (Vogais[i] == 'a' || Vogais[i] == 'e' || Vogais[i] == 'i' || Vogais[i] == 'o' || Vogais[i] == 'u'){
-                contador++;
-            }
-
-        }
-        System.out.println("Quantidade de vogais: " + contador);
-
     }
 
 
 
 
 
-    private static void exibeVetor(int[] vetor){
+
+
+    private static void exibeVetor(int[] vetor) {
         for (int i = 0; i < vetor.length; i++) {
             System.out.println(vetor[i]);
         }
